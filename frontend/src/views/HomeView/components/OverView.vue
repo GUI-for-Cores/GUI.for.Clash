@@ -17,7 +17,7 @@ const statistics = ref({
   download: 0,
   downloadTotal: 0,
   uploadTotal: 0,
-  connections: [] as any[],
+  connections: 0,
   inuse: 0,
   memUsage: 0,
 })
@@ -144,7 +144,7 @@ const unregisterTrafficHandler = kernelApiStore.onTraffic((data) => {
 const unregisterConnectionsHandler = kernelApiStore.onConnections((data) => {
   statistics.value.downloadTotal = data.downloadTotal
   statistics.value.uploadTotal = data.uploadTotal
-  statistics.value.connections = data.connections || []
+  statistics.value.connections = data.connections?.length || 0
 })
 
 onUnmounted(() => {
@@ -230,7 +230,7 @@ onUnmounted(() => {
         @click="handleShowApiConnections"
       >
         <div class="home-stat-card__value py-8 text-12">
-          {{ statistics.connections.length }}
+          {{ statistics.connections }}
         </div>
       </Card>
       <Card
