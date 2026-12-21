@@ -3,7 +3,7 @@ export interface CoreApiConfig {
   'socks-port': number
   'mixed-port': number
   'interface-name': string
-  'allow-lan': false
+  'allow-lan': boolean
   mode: string
   tun: {
     enable: boolean

@@ -344,7 +344,7 @@ const onScheduledTaskSubmit = (ids: string[], scheduledTasks: unknown[]) => {
     <Tag color="orange">orange</Tag>
     <Tag color="gold">gold</Tag>
     <Tag color="blue">blue</Tag>
-    <Tag color="purple" :borderd="false">purple</Tag>
+    <Tag color="purple" :bordered="false">purple</Tag>
   </div>
 
   <h2>message & picker & confirm & prompt</h2>
