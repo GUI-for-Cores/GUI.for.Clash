@@ -2,7 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { parse } from 'yaml'
 
-import { CopyFile, ReadFile, WriteFile, HttpGet, Download } from '@/bridge'
+import { CopyFile, ReadFile, WriteFile, MoveFile, RemoveFile, HttpGet, Download } from '@/bridge'
 import { RulesetsFilePath, RulesetHubFilePath } from '@/constant/app'
 import { EmptyRuleSet } from '@/constant/kernel'
 import { RulesetFormat } from '@/enums/kernel'
@@ -110,10 +110,23 @@ export const useRulesetsStore = defineStore('rulesets', () => {
     }
 
     if (r.format === RulesetFormat.Mrs) {
-      if (r.type === 'File' && r.url !== r.path) {
-        await CopyFile(r.url, r.path)
-      } else if (r.type === 'Http') {
-        await Download(r.url, r.path)
+      if ((r.type === 'File' && r.url !== r.path) || r.type === 'Http') {
+        const tmpPath = r.path + '.tmp'
+        try {
+          if (r.type === 'Http') {
+            await Download(r.url, tmpPath)
+          } else {
+            await CopyFile(r.url, tmpPath)
+          }
+          // .mrs files are zstd streams starting with 28 B5 2F FD
+          const head = await ReadFile(tmpPath, { Mode: 'Binary', Range: 'bytes=0-3' })
+          if (head !== 'KLUv/Q==') {
+            throw 'Not a valid ruleset data'
+          }
+          await MoveFile(tmpPath, r.path)
+        } finally {
+          await ignoredError(RemoveFile, tmpPath)
+        }
       }
     }
 
