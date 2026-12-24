@@ -371,6 +371,7 @@ declare namespace App {
       'auto-route': boolean
       'route-address': string[]
       'route-exclude-address': string[]
+      'loopback-address': string[]
       'auto-detect-interface': boolean
       'dns-hijack': string[]
       'dns-mode': string

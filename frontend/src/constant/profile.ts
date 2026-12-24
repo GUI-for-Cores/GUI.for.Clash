@@ -76,6 +76,7 @@ export const TunConfigDefaults = (): App.Profile['tunConfig'] => ({
   'auto-route': true,
   'route-address': [],
   'route-exclude-address': [],
+  'loopback-address': [],
   'auto-detect-interface': true,
   'dns-hijack': ['any:53'],
   'dns-mode': TunDnsMode.Default,

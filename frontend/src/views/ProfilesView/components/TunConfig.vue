@@ -39,6 +39,10 @@ const { t } = useI18n()
       {{ t('kernel.tun.route-exclude-address') }}
       <InputList v-model="fields['route-exclude-address']" placeholder="192.168.0.0/16 fc00::/7" />
     </div>
+    <div :class="{ 'items-start': fields['loopback-address'].length !== 0 }" class="form-item">
+      {{ t('kernel.tun.loopback-address') }}
+      <InputList v-model="fields['loopback-address']" placeholder="10.7.0.1" />
+    </div>
     <div class="form-item">
       {{ t('kernel.tun.auto-detect-interface') }}
       <Switch v-model="fields['auto-detect-interface']" />
@@ -48,10 +52,7 @@ const { t } = useI18n()
       <InputList v-model="fields['dns-hijack']" />
     </div>
     <div class="form-item">
-      <div>
-        {{ t('kernel.tun.dns-mode') }}
-        <span class="font-normal text-12">({{ t('kernel.tun.dns-mode-tips') }})</span>
-      </div>
+      {{ t('kernel.tun.dns-mode') }}
       <Select v-model="fields['dns-mode']" :options="TunDnsModeOptions" />
     </div>
     <div class="form-item">

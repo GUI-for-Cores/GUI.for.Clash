@@ -275,6 +275,9 @@ export const generateConfig = async (originalProfile: App.Profile) => {
       'route-exclude-address': profile.tunConfig['route-exclude-address'].length
         ? profile.tunConfig['route-exclude-address']
         : undefined,
+      'loopback-address': profile.tunConfig['loopback-address'].length
+        ? profile.tunConfig['loopback-address']
+        : undefined,
       'dns-mode': profile.tunConfig['dns-mode'] || undefined,
     },
     dns: profile.dnsConfig,

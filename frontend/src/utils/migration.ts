@@ -139,6 +139,10 @@ export const migrateProfiles = async (profiles: App.Profile[], save: () => Promi
       profile.tunConfig['dns-mode'] = TunDnsMode.Default
       needSync = true
     }
+    if (typeof profile.tunConfig['loopback-address'] === 'undefined') {
+      profile.tunConfig['loopback-address'] = []
+      needSync = true
+    }
   })
 
   if (needSync) await save()
