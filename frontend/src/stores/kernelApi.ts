@@ -13,6 +13,7 @@ import {
   destroyWebsocket,
   probeApiAvailability,
   getProviders,
+  getApiEndpoint,
 } from '@/api/kernel'
 import { ProcessInfo, KillProcess, ExecBackground, ReadFile, RemoveFile } from '@/bridge'
 import { CoreLogFilePath, CorePidFilePath, CoreWorkingDirectory } from '@/constant/kernel'
@@ -423,6 +424,7 @@ export const useKernelApiStore = defineStore('kernelApi', () => {
     updateConfig,
     refreshProviderProxies,
     getProxyEndpoint,
+    getApiEndpoint,
 
     onLogs,
     onMemory,
