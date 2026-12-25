@@ -32,7 +32,6 @@ import {
   generateConfigFile,
   updateTrayAndMenus,
   getKernelFileName,
-  normalizeProxyHost,
   message,
   getKernelRuntimeArgs,
   getKernelRuntimeEnv,
@@ -274,12 +273,8 @@ export const useKernelApiStore = defineStore('kernelApi', () => {
   }
 
   const getProxyProfileOptions = () => {
-    const controller = profilesStore.currentProfile?.advancedConfig['external-controller']?.trim()
+    const { host } = getApiEndpoint()
     const auth = profilesStore.currentProfile?.advancedConfig.authentication[0]?.trim()
-    const rawHost = controller?.startsWith('[')
-      ? controller.match(/^\[([^\]]+)\](?::\d+)?$/)?.[1]
-      : controller?.slice(0, Math.max(controller.lastIndexOf(':'), 0)) || controller
-    const host = normalizeProxyHost(rawHost?.trim() || '')
 
     if (!auth) return { host, username: '', password: '' }
 
