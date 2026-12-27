@@ -13,7 +13,6 @@ import {
   WindowSetPosition,
   WindowSetSize,
   WindowIsFullscreen,
-  WindowSetSystemDefaultTheme,
 } from '@/bridge'
 import {
   Colors,
@@ -257,7 +256,6 @@ export const useAppSettingsStore = defineStore('app-settings', () => {
     } else {
       document.body.setAttribute('theme-mode', theme)
     }
-    WindowSetSystemDefaultTheme()
   }
   watch(themeMode, setAppTheme, { immediate: true })
 

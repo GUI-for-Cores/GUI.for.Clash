@@ -8,3 +8,5 @@ frontend/bindings
 .task
 
 bin
+
+wails_windows_*.syso
